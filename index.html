@@ -39,6 +39,27 @@ footer{text-align:center;color:#74849c;font-size:12px;padding:20px;border-top:1p
 @media(max-width:480px){.category-buttons{gap:9px}.category-btn{font-size:14px;padding:14px 8px}}
 @media(min-width:700px){main{padding-top:34px}.card{min-height:205px}}
 </style>
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HC2YWJBKZN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HC2YWJBKZN');
+  document.addEventListener('click', function(event) {
+    const downloadButton = event.target.closest('a.btn');
+    if (!downloadButton) return;
+    const appCard = downloadButton.closest('.card');
+    const appName = appCard ? (appCard.querySelector('h3')?.textContent.trim() || 'غير معروف') : 'غير معروف';
+    gtag('event', 'download_click', {
+      app_name: appName,
+      link_url: downloadButton.href,
+      transport_type: 'beacon'
+    });
+  });
+</script>
+
 </head>
 <body>
 <header>
