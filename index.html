@@ -31,7 +31,52 @@
 .visitor-counter-panel{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:220px;padding:16px 24px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:linear-gradient(135deg,#21113d,#35145a);box-shadow:0 8px 24px rgba(0,0,0,.22);color:#fff;text-align:center}
 .visitor-counter-title{font-size:14px;font-weight:700;letter-spacing:.2px;color:#f2eaff}
 .visitor-counter-panel .counterapi{min-height:44px;display:flex;justify-content:center;align-items:center}
-</style><style>.shop-address{max-width:620px;margin:24px auto 18px;padding:16px 18px;text-align:center;line-height:2;background:linear-gradient(145deg,#17243a,#111b2d);border:1px solid #263751;border-radius:16px;color:#f4f7ff;font-size:15px}.shop-address strong{display:block;color:#fca5a5;font-size:17px;margin-bottom:4px}</style></head>
+</style><style>.shop-address{max-width:620px;margin:24px auto 18px;padding:16px 18px;text-align:center;line-height:2;background:linear-gradient(145deg,#17243a,#111b2d);border:1px solid #263751;border-radius:16px;color:#f4f7ff;font-size:15px}.shop-address strong{display:block;color:#fca5a5;font-size:17px;margin-bottom:4px}</style><style>
+
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--red:#dc2626;--cyan:#f87171;--text:#f4f7ff;--muted:#a9b7cc;--line:#263751}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#3b0a0a 0,#080812 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:34px 18px 24px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 12px 35px #dc262644}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:1px;margin:14px 0 6px}
+.tag{color:var(--muted);font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:26px 18px 50px}
+.intro{text-align:center;color:var(--muted);margin:0 auto 24px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 12px 30px #0003}
+.app-icon{width:58px;height:58px;border-radius:14px;background:#5b1111;color:#fecaca;display:grid;place-items:center;font-weight:900;font-size:19px;overflow:hidden}.app-icon img{width:100%;height:100%;object-fit:cover;display:block}.app-icon.circular{border-radius:50%}
+.card h3{font-size:19px;margin:14px 0 6px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+a.btn,.soon{margin-top:auto;display:block;text-align:center;padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:700}
+a.btn{background:linear-gradient(90deg,var(--red),#991b1b);color:white}
+a.btn:focus,a.btn:hover{outline:2px solid var(--cyan);outline-offset:2px}
+.soon{background:#202d40;color:#9eacc0;border:1px dashed #465b78}
+.category-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.category-btn{border:1px solid var(--line);border-radius:16px;padding:17px 12px;background:linear-gradient(145deg,#5b1111,#2b0b0b);color:var(--text);font:700 16px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px #0003}
+.category-btn.active{border-color:var(--cyan);background:linear-gradient(145deg,#b91c1c,#450a0a);outline:2px solid #f8717155}
+.category-btn small{display:block;color:#fecaca;font-size:12px;margin-top:7px;font-weight:400}
+.section-title{text-align:center;color:var(--cyan);font-size:21px;margin:26px 0 16px}
+.category-panel[hidden]{display:none}
+.code{margin-top:22px;background:#2b1010;border:1px solid #7f1d1d;border-radius:16px;padding:18px;text-align:center}
+.code strong{display:block;font-size:18px;margin-bottom:8px}
+.code span{display:inline-block;direction:ltr;font-size:24px;letter-spacing:3px;font-weight:900;color:#fca5a5;background:#071321;padding:9px 16px;border-radius:10px}
+.note{color:var(--muted);font-size:12px;line-height:1.8;margin-top:18px;text-align:center}
+footer{text-align:center;color:#74849c;font-size:12px;padding:20px;border-top:1px solid var(--line)}
+@media(max-width:480px){.category-buttons{gap:9px}.category-btn{font-size:14px;padding:14px 8px}}
+@media(min-width:700px){main{padding-top:34px}.card{min-height:205px}}
+
+/* WhatsApp phone QR at the bottom */
+.qr-contact{margin:26px auto 22px;max-width:360px;padding:22px 18px;text-align:center;
+background:linear-gradient(160deg,#10251b,#111b2d);border:1px solid #16a34a;
+border-radius:20px;box-shadow:0 12px 30px #0004}
+.qr-contact h2{margin:0 0 14px;color:#4ade80;font-size:22px}
+.qr-contact img{display:block;width:min(100%,240px);height:auto;margin:0 auto 12px;
+padding:8px;background:#fff;border-radius:14px}
+.qr-contact p{margin:0;color:#d1fae5;font-size:15px;direction:ltr;font-weight:700}
+
+
+</style>
+</head>
 <body>
 <header>
 <div class="logo"><img alt="AYOUB STORE" src="ayoub-store-logo.jpg"/></div>
