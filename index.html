@@ -508,5 +508,22 @@ header{padding:18px 14px 20px;}
 }
 @media(max-width:360px){.header-brand h1{font-size:clamp(22px,6.2vw,29px)!important;}}
 </style>
+
+<style id="compact-ticker-refinement-2026-12-29">
+/* Compact two ticker rows while keeping every logo inside its frame */
+.brand-marquee{gap:3px!important;padding:3px 5px 4px!important;margin-bottom:5px!important;border-radius:0!important;}
+.brand-lane{padding:2px 0!important;border-radius:0!important;background:#fff!important;}
+.brand-lane + .brand-lane{border-top:2px solid #111!important;padding-top:3px!important;}
+.brand-mark{height:28px!important;min-height:28px!important;padding:0!important;border-radius:3px!important;}
+.brand-mark img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;}
+.brand-mark.ennahar img,.brand-mark.echorouk-news img,.brand-mark.el-bilad img,.brand-mark.love-nature img,.brand-mark.discovery img,.brand-mark.national-geographic img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;}
+@media(max-width:520px){
+ .brand-marquee{gap:2px!important;padding:2px 3px 3px!important;margin-bottom:4px!important;}
+ .brand-lane{padding:1px 0!important;}
+ .brand-lane + .brand-lane{border-top:2px solid #111!important;padding-top:2px!important;}
+ .brand-mark{height:25px!important;min-height:25px!important;padding:0!important;}
+}
+@media(max-width:360px){.brand-mark{height:23px!important;min-height:23px!important;}}
+</style>
 </body>
 </html>
