@@ -76,35 +76,26 @@ padding:8px;background:#fff;border-radius:14px}
 
 
 
-/* Compact channel and platform logo row */
-.brand-strip{width:min(100%,920px);margin:13px auto 0;padding:0 8px;display:grid;
-grid-template-columns:repeat(10,minmax(0,1fr));align-items:center;gap:5px}
-.brand-mark{height:34px;min-width:0;display:flex;align-items:center;justify-content:center;
-overflow:hidden;border-radius:5px}
-.brand-mark svg{display:block;width:100%;height:100%;max-width:86px}
-.brand-mark.bein{background:#241044}
-.brand-mark.canal{background:#fff}
-.brand-mark.dazn{background:#fff}
-.brand-mark.starz{background:#21102b}
-.brand-mark.thm{background:#151515}
-.brand-mark.shahid{background:#17221d}
-.brand-mark.sky{background:#0877b9}
-.brand-mark.polsat{background:#153b70}
-.brand-mark.eleven{background:#151515}
-.brand-mark.netflix{background:#171717}
-@media(max-width:420px){.brand-strip{gap:3px;padding:0 3px}.brand-mark{height:27px;border-radius:3px}}
-
+/* Original channel/platform logo artwork: one compact row below the store description */
+.brand-strip{width:min(100%,960px);margin:8px auto 24px;padding:0 2px;display:grid;
+grid-template-columns:repeat(10,minmax(0,1fr));align-items:center;gap:6px;direction:ltr}
+.brand-mark{height:32px;min-width:0;display:flex;align-items:center;justify-content:center;
+overflow:hidden;border-radius:5px;background:rgba(255,255,255,.96);padding:3px}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;}
+@media(max-width:520px){.brand-strip{gap:3px;margin-top:7px;margin-bottom:20px;padding:0}.brand-mark{height:25px;padding:2px;border-radius:3px}}
+@media(max-width:360px){.brand-strip{gap:2px}.brand-mark{height:22px;padding:1px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo"><img alt="AYOUB STORE" src="ayoub-store-logo.jpg"/></div>
-<div class="brand-strip" aria-label="شعارات القنوات والمنصات"><span class="brand-mark bein" aria-label="bein"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#fff"><tspan fill="#8b5cf6">be</tspan><tspan fill="#fff">IN</tspan></text></svg></span><span class="brand-mark canal" aria-label="canal"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><rect x="5" y="5" width="90" height="30" rx="3" fill="#fff"/><text x="50" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#111">CANAL+</text></svg></span><span class="brand-mark dazn" aria-label="dazn"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><rect x="5" y="3" width="90" height="34" rx="4" fill="#111"/><text x="50" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff" letter-spacing="1">DAZN</text></svg></span><span class="brand-mark starz" aria-label="starz"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="900" fill="#fff">STARZ</text><text x="50" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#e879f9">PLAY</text></svg></span><span class="brand-mark thm" aria-label="thm"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="27" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="21" font-weight="900" fill="#fff">ثمانية</text></svg></span><span class="brand-mark shahid" aria-label="shahid"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="28" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="22" font-weight="900" fill="#e8c77b">SHAHID</text></svg></span><span class="brand-mark sky" aria-label="sky"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="900" font-style="italic" fill="#fff">sky</text></svg></span><span class="brand-mark polsat" aria-label="polsat"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><circle cx="18" cy="20" r="10" fill="#facc15"/><text x="60" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#fff">POLSAT</text></svg></span><span class="brand-mark eleven" aria-label="eleven"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#ef4444">ELEVEN</text></svg></span><span class="brand-mark netflix" aria-label="netflix"><svg viewBox="0 0 100 40" role="img" aria-hidden="true"><text x="50" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#e50914">N</text></svg></span></div>
+
 <h1>AYOUB STORE PREMIUM</h1>
 <div class="tag">متجر تطبيقات Android TV و TV Box</div>
 </header>
 <main>
 <p class="intro">جميع التطبيقات المدفوعة المتوفرة في متجر AYOUB STORE PREMIUM.</p>
+<div class="brand-strip" aria-label="شعارات القنوات والمنصات"><span class="brand-mark bein" title="beIN SPORTS" aria-label="beIN SPORTS"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/BeIN_Sports_logo_(horizontal_version).svg" alt="beIN SPORTS" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark canal" title="CANAL+" aria-label="CANAL+"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/CanalPlus.svg" alt="CANAL+" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark dazn" title="DAZN" aria-label="DAZN"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/DAZN_logo.svg" alt="DAZN" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark starz" title="STARZPLAY" aria-label="STARZPLAY"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Starzplay-logo.svg" alt="STARZPLAY" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark thm" title="THAMANIA" aria-label="THAMANIA"><img src="https://thmanyah.com/favicon.ico" alt="THAMANIA" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark shahid" title="SHAHID" aria-label="SHAHID"><img src="https://shahid.mbc.net/favicon.ico" alt="SHAHID" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark sky" title="SKY SPORT" aria-label="SKY SPORT"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sky_Sports_logo.svg" alt="SKY SPORT" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark polsat" title="POLSAT SPORT" aria-label="POLSAT SPORT"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Polsat_Sport_logo.svg" alt="POLSAT SPORT" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark eleven" title="ELEVEN SPORT" aria-label="ELEVEN SPORT"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eleven_Sports.png" alt="ELEVEN SPORT" loading="eager" referrerpolicy="no-referrer"></span><span class="brand-mark netflix" title="NETFLIX" aria-label="NETFLIX"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Netflix_2015_logo.svg" alt="NETFLIX" loading="eager" referrerpolicy="no-referrer"></span></div>
 <section class="category-panel" id="paidApps">
 <h2 class="section-title">التطبيقات المدفوعة</h2>
 <section aria-label="التطبيقات المدفوعة" class="grid">
