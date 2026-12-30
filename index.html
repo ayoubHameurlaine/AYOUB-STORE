@@ -151,7 +151,7 @@ header{padding:18px 14px 20px;}
 html.store-loading,html.store-loading body{min-height:100%;background:#080812!important;overflow:hidden!important}
 html.store-loading body>*:not(#store-loader){visibility:hidden!important}
 #store-loader{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:radial-gradient(ellipse at center,#24113f 0%,#100b20 55%,#080812 100%);color:#fff;text-align:center;transition:opacity .45s ease,visibility .45s ease}
-#store-loader .loader-logo{display:block;width:min(78vw,420px);height:auto;max-height:180px;object-fit:contain;filter:drop-shadow(0 8px 24px #8b5cf655)}
+#store-loader .loader-brand{display:block;margin:0;font:900 clamp(27px,7vw,48px)/1.15 Arial,Tahoma,sans-serif;letter-spacing:1.2px;color:#fff;text-shadow:0 3px 18px #a855f7aa;white-space:nowrap;direction:ltr}
 #store-loader .loader-label{font:700 16px Tahoma,Arial,sans-serif;color:#e9ddff;letter-spacing:.2px}
 #store-loader .loader-track{width:min(72vw,300px);height:6px;border-radius:99px;background:#ffffff22;overflow:hidden}
 #store-loader .loader-progress{height:100%;width:35%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#e9d5ff,#a855f7);animation:storeLoadingMove 1.25s ease-in-out infinite}
@@ -165,7 +165,7 @@ html.store-loading body>*:not(#store-loader){visibility:hidden!important}
 <body>
 
 <div id="store-loader" role="status" aria-live="polite">
-  <img class="loader-logo" alt="AYOUB STORE PREMIUM" />
+  <div class="loader-brand">AYOUB STORE PREMIUM</div>
   <div class="loader-label">جاري تحميل المتجر... <span id="store-countdown">10</span></div>
   <div class="loader-track"><div class="loader-progress"></div></div>
 </div>
@@ -173,8 +173,6 @@ html.store-loading body>*:not(#store-loader){visibility:hidden!important}
 (function(){
   const loader=document.getElementById('store-loader');
   const countdown=document.getElementById('store-countdown');
-  function copyLogo(){const logo=document.querySelector('.header-brand .new-store-logo img');if(logo)loader.querySelector('.loader-logo').src=logo.currentSrc||logo.src;}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',copyLogo,{once:true});else copyLogo();
   let resourcesReady=false, countdownReady=false, finished=false;
   function finish(){
     if(finished||!resourcesReady||!countdownReady)return;
