@@ -614,6 +614,35 @@ html.store-loading body>*:not(#store-loader){visibility:hidden!important}
 }
 </style>
 
+
+<script id="vip-status-message-colors">
+document.addEventListener('DOMContentLoaded', function () {
+  const rows = [
+    { selector: '.servers-section .server-row:nth-child(3) .server-logo', bein: false },
+    { selector: '.servers-section .server-row:nth-child(4) .server-logo', bein: true }
+  ];
+  rows.forEach(function (item) {
+    const logo = document.querySelector(item.selector);
+    if (!logo) return;
+    const message = document.createElement('div');
+    message.className = 'vip-status-message';
+
+    const satellite = document.createElement('div');
+    satellite.className = 'vip-satellite-line';
+    satellite.textContent = 'NILESAT : BADR';
+    message.appendChild(satellite);
+
+    if (item.bein) {
+      const bein = document.createElement('div');
+      bein.className = 'vip-bein-line';
+      bein.textContent = 'beIN MAX';
+      message.appendChild(bein);
+    }
+    logo.appendChild(message);
+  });
+});
+</script>
+
 </body>
 </html>
 
@@ -655,3 +684,126 @@ html.store-loading body>*:not(#store-loader){visibility:hidden!important}
 }
 @media(prefers-reduced-motion:reduce){.phone-number{animation:none;}}
 </style>
+
+
+<style id="vip-satellite-message-animation">
+/* VIP and VIP2 alternate their logos with illuminated satellite labels */
+.servers-section .server-row:nth-child(3) .server-logo,
+.servers-section .server-row:nth-child(4) .server-logo{
+  position:relative!important;
+  overflow:hidden!important;
+}
+.servers-section .server-row:nth-child(3) .server-logo img,
+.servers-section .server-row:nth-child(4) .server-logo img{
+  animation:vipLogoCycle 6s ease-in-out infinite!important;
+  will-change:transform,opacity;
+}
+.servers-section .server-row:nth-child(3) .server-logo::after,
+.servers-section .server-row:nth-child(4) .server-logo::after{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  box-sizing:border-box;
+  color:#b34cff;
+  font-size:clamp(13px,3.2vw,21px);
+  line-height:1.1;
+  font-weight:1000;
+  text-align:center;
+  white-space:normal;
+  direction:ltr;
+  opacity:0;
+  transform:translateY(12px) scale(.96);
+  text-shadow:0 0 3px #f2d9ff,0 0 8px #c65cff,0 0 15px #a020f0,0 0 24px #7800cc;
+  animation:vipTextCycle 6s ease-in-out infinite, vipTextShake 1.7s ease-in-out infinite;
+  pointer-events:none;
+}
+.servers-section .server-row:nth-child(3) .server-logo::after,
+.servers-section .server-row:nth-child(4) .server-logo::after{content:none!important;}
+
+
+.vip-status-message{
+  position:absolute;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;box-sizing:border-box;padding:2px;
+  font-weight:1000;text-align:center;direction:ltr;
+  white-space:normal;pointer-events:none;
+  opacity:0;transform:translateY(12px) scale(.96);
+  animation:vipTextCycle 6s ease-in-out infinite;
+}
+.vip-status-message .vip-satellite-line{
+  color:#111;
+  font-size:clamp(12px,2.9vw,20px);
+  line-height:1.12;
+  text-shadow:none;
+  opacity:1;
+}
+.vip-status-message .vip-bein-line{
+  color:#b34cff;
+  font-size:clamp(13px,3.1vw,21px);
+  line-height:1.12;
+  text-shadow:0 0 3px #f2d9ff,0 0 8px #c65cff,0 0 15px #a020f0,0 0 24px #7800cc;
+  animation:vipBeinFlash 1.15s ease-in-out infinite;
+}
+@keyframes vipBeinFlash{
+  0%,100%{opacity:.48;text-shadow:0 0 2px #c65cff,0 0 6px #a020f0;}
+  50%{opacity:1;text-shadow:0 0 4px #fff,0 0 10px #c65cff,0 0 19px #a020f0,0 0 27px #7800cc;}
+}
+
+@keyframes vipLogoCycle{
+  0%,34%{opacity:1;transform:translateY(0)}
+  43%,82%{opacity:0;transform:translateY(-115%)}
+  91%,100%{opacity:1;transform:translateY(0)}
+}
+@keyframes vipTextCycle{
+  0%,37%{opacity:0;transform:translateY(12px) scale(.96)}
+  46%,79%{opacity:1;transform:translateY(0) scale(1)}
+  88%,100%{opacity:0;transform:translateY(-10px) scale(.96)}
+}
+@keyframes vipTextShake{
+  0%,78%,100%{translate:0 0}
+  82%{translate:-1px 0}
+  86%{translate:1px 0}
+  90%{translate:-1px 0}
+  94%{translate:0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .servers-section .server-row:nth-child(3) .server-logo img,
+  .servers-section .server-row:nth-child(4) .server-logo img,
+  .servers-section .server-row:nth-child(3) .server-logo::after,
+  .servers-section .server-row:nth-child(4) .server-logo::after{animation:none!important;opacity:1!important;transform:none!important}
+}
+</style>
+
+
+<style id="forever-funcam-satellite-message-animation">
+/* FOREVER and FUNCAM alternate their original logos with satellite information. */
+.servers-section .server-row:nth-child(-n+2) .server-logo{position:relative!important;overflow:hidden!important;}
+.servers-section .server-row:nth-child(-n+2) .server-logo img{animation:otherLogoCycle 6s ease-in-out infinite!important;will-change:transform,opacity;}
+.other-satellites-message{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;padding:2px;font-weight:1000;text-align:center;direction:ltr;white-space:normal;pointer-events:none;opacity:0;transform:translateY(12px) scale(.96);animation:otherTextCycle 6s ease-in-out infinite;}
+.other-satellites-message .other-satellites-line{color:#111;font-size:clamp(12px,2.9vw,20px);line-height:1.12;text-shadow:none;opacity:1;}
+.other-satellites-message .other-hotbire-line{color:#20c95a;font-size:clamp(11px,2.65vw,18px);line-height:1.12;text-shadow:0 0 3px #d9ffe5,0 0 8px #35e879,0 0 15px #00b83f,0 0 24px #008f32;animation:otherGreenFlash 1.15s ease-in-out infinite;}
+@keyframes otherLogoCycle{0%,34%{opacity:1;transform:translateY(0)}43%,82%{opacity:0;transform:translateY(-115%)}91%,100%{opacity:1;transform:translateY(0)}}
+@keyframes otherTextCycle{0%,37%{opacity:0;transform:translateY(12px) scale(.96)}46%,79%{opacity:1;transform:translateY(0) scale(1)}88%,100%{opacity:0;transform:translateY(-10px) scale(.96)}}
+@keyframes otherGreenFlash{0%,100%{opacity:.48;text-shadow:0 0 2px #35e879,0 0 6px #00b83f}50%{opacity:1;text-shadow:0 0 4px #fff,0 0 10px #35e879,0 0 19px #00b83f,0 0 27px #008f32}}
+@media(prefers-reduced-motion:reduce){.servers-section .server-row:nth-child(-n+2) .server-logo img{animation:none!important;opacity:1!important;transform:none!important}.other-satellites-message{animation:none!important;opacity:0!important}}
+</style>
+<script id="forever-funcam-satellite-message">
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.servers-section .server-row:nth-child(-n+2) .server-logo').forEach(function(logo){
+    if(logo.querySelector('.other-satellites-message')) return;
+    var message=document.createElement('div');
+    message.className='other-satellites-message';
+    var first=document.createElement('div');
+    first.className='other-satellites-line';
+    first.textContent='Other satellites';
+    var second=document.createElement('div');
+    second.className='other-hotbire-line';
+    second.textContent='Hotbire Eutelsat16 Hispasat';
+    message.appendChild(first);message.appendChild(second);logo.appendChild(message);
+  });
+});
+</script>
+</html>
