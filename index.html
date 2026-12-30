@@ -166,21 +166,29 @@ html.store-loading body>*:not(#store-loader){visibility:hidden!important}
 
 <div id="store-loader" role="status" aria-live="polite">
   <img class="loader-logo" alt="AYOUB STORE PREMIUM" />
-  <div class="loader-label">جاري تحميل المتجر...</div>
+  <div class="loader-label">جاري تحميل المتجر... <span id="store-countdown">10</span></div>
   <div class="loader-track"><div class="loader-progress"></div></div>
 </div>
 <script>
 (function(){
   const loader=document.getElementById('store-loader');
+  const countdown=document.getElementById('store-countdown');
   function copyLogo(){const logo=document.querySelector('.header-brand .new-store-logo img');if(logo)loader.querySelector('.loader-logo').src=logo.currentSrc||logo.src;}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',copyLogo,{once:true});else copyLogo();
-  let finished=false;
+  let resourcesReady=false, countdownReady=false, finished=false;
   function finish(){
-    if(finished)return; finished=true;
+    if(finished||!resourcesReady||!countdownReady)return;
+    finished=true;
     loader.classList.add('loader-hidden');
     document.documentElement.classList.remove('store-loading');
     setTimeout(()=>loader.remove(),500);
   }
+  let seconds=10;
+  const timer=setInterval(()=>{
+    seconds=Math.max(0,seconds-1);
+    if(countdown)countdown.textContent=String(seconds);
+    if(seconds===0){clearInterval(timer);countdownReady=true;finish();}
+  },1000);
   window.addEventListener('load',async function(){
     try{
       if(document.fonts&&document.fonts.ready) await document.fonts.ready;
@@ -191,10 +199,10 @@ html.store-loading body>*:not(#store-loader){visibility:hidden!important}
         return new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});setTimeout(resolve,2500)});
       }));
     }catch(e){}
-    finish();
+    resourcesReady=true;finish();
   },{once:true});
   // Prevent a broken third-party resource from leaving the screen stuck forever.
-  setTimeout(finish,15000);
+  setTimeout(()=>{resourcesReady=true;finish();},15000);
 })();
 </script>
 <div aria-label="شعارات القنوات والمنصات" class="brand-marquee">
