@@ -495,6 +495,66 @@ header{padding:18px 14px 20px;}
 }
 </style>
 
+
+<style id="server-subscriptions-two-column-layout">
+/* Compact 2x2 server layout: FOREVER/FUNCAM left, VIP/VIP2 right */
+.servers-section .server-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-areas:
+    "forever vip"
+    "funcam vip2";
+  gap:9px!important;
+  direction:ltr!important;
+}
+.servers-section .server-row{
+  min-width:0!important;
+  margin:0!important;
+  padding:8px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:7px!important;
+}
+.servers-section .server-row:nth-child(1){grid-area:forever}
+.servers-section .server-row:nth-child(2){grid-area:funcam}
+.servers-section .server-row:nth-child(3){grid-area:vip}
+.servers-section .server-row:nth-child(4){grid-area:vip2}
+.servers-section .server-logo{
+  flex:0 0 42px!important;
+  width:100%!important;
+  height:42px!important;
+  padding:3px!important;
+}
+.servers-section .server-plans{
+  width:100%!important;
+  flex:0 0 auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:4px!important;
+}
+.servers-section .server-plan{
+  min-width:0!important;
+  padding:6px 1px!important;
+  gap:4px!important;
+  border-radius:7px!important;
+}
+.servers-section .server-plan strong{
+  font-size:clamp(8px,1.8vw,12px)!important;
+  white-space:nowrap!important;
+}
+.servers-section .server-plan span{
+  font-size:clamp(8px,1.9vw,12px)!important;
+  white-space:nowrap!important;
+}
+@media(max-width:360px){
+  .servers-section .server-list{gap:6px!important}
+  .servers-section .server-row{padding:6px!important}
+  .servers-section .server-plan{padding:5px 0!important}
+  .servers-section .server-plan strong,.servers-section .server-plan span{font-size:8px!important}
+}
+</style>
+
 </body>
 </html>
 
